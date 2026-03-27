@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Events – ELECTROZ 2026 | GCE Sengipatti</title>
+  <meta name="description" content="All technical and non-technical events at ELECTROZ 2026 – Project War, Paper Presentation, Quiz, Circuit Debugging, Find and Fix, Line Follower Robot, Photography, IPL Action, Poster Design."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<canvas id="circuit-canvas"></canvas>
+
+<!-- ══ NAV ══ -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">⚡ ELECTROZ</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="events.html" class="active">Events</a></li>
+    <li><a href="register.html">Register</a></li>
+    <li><a href="index.html#venue">Venue</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="admin.html">Admin</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button id="sound-toggle" title="Toggle Sound" aria-label="Toggle Sound">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+    </button>
+    <a href="register.html" class="btn btn-primary btn-sm">Register Now</a>
+    <div class="hamburger" id="hamburger" aria-label="Menu" role="button" tabindex="0"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="page-content" style="padding-top:80px;">
+
+<!-- Page Hero -->
+<div style="background:linear-gradient(180deg,rgba(59,130,246,0.08) 0%,transparent 100%);padding:3rem 0 2rem;border-bottom:1px solid var(--border-glow);">
+  <div class="container" style="text-align:center;">
+    <span class="section-tag">// ELECTROZ 2026</span>
+    <h1 class="section-title" style="font-size:clamp(2rem,5vw,3.5rem);">All Events</h1>
+    <div class="section-divider"></div>
+    <p style="color:var(--text-muted);max-width:580px;margin:0 auto;font-size:0.95rem;line-height:1.7;">
+      6 Technical Events &amp; 3 Non-Technical Events. Click any event card for detailed rules, team size, and prize information.
+    </p>
+  </div>
+</div>
+
+<!-- ══ TECHNICAL EVENTS ══ -->
+<section class="section" id="technical">
+  <div class="container">
+    <div class="section-header animate-fadeup">
+      <span class="section-tag">// Category 01</span>
+      <h2 class="section-title" style="font-size:clamp(1.5rem,3vw,2.2rem);">
+        <span style="color:var(--cyan);">⚡</span> Technical Events
+      </h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="events-grid" id="tech-events-grid"></div>
+  </div>
+</section>
+
+<!-- ══ NON-TECHNICAL EVENTS ══ -->
+<section class="section" id="non-technical" style="background:rgba(10,22,40,0.3);">
+  <div class="container">
+    <div class="section-header animate-fadeup">
+      <span class="section-tag">// Category 02</span>
+      <h2 class="section-title" style="font-size:clamp(1.5rem,3vw,2.2rem);">
+        <span style="color:#a78bfa;">🎭</span> Non-Technical Events
+      </h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="events-grid" id="nontech-events-grid"></div>
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<section style="padding:4rem 0;text-align:center;border-top:1px solid var(--border-glow);">
+  <div class="container">
+    <h2 style="font-family:var(--font-title);font-size:clamp(1.4rem,3vw,2rem);color:#fff;margin-bottom:1rem;">Found Your Event?</h2>
+    <p style="color:var(--text-muted);margin-bottom:2rem;">Register now to secure your spot. Limited seats per event.</p>
+    <a href="register.html" class="btn btn-primary">Register for ELECTROZ 2026 ⚡</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">⚡ ELECTROZ</div>
+        <p class="footer-desc">Annual Technical Symposium of the ECE dept, Government College of Engineering, Sengipatti, Thanjavur.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="register.html">Register</a></li>
+          <li><a href="index.html#venue">Venue</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Technical Events</div>
+        <ul class="footer-links">
+          <li><a href="#project-war">Project War</a></li>
+          <li><a href="#paper-presentation">Paper Presentation</a></li>
+          <li><a href="#quiz">Electronics Quiz</a></li>
+          <li><a href="#circuit-debugging">Circuit Debugging</a></li>
+          <li><a href="#find-and-fix">Find and Fix</a></li>
+          <li><a href="#line-follower">Line Follower Robot</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ELECTROZ – GCE Sengipatti ECE Department.</span>
+      <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--cyan);">15 MARCH 2026</span>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+<!-- ══ EVENT DETAIL MODAL ══ -->
+<div class="modal-overlay" id="event-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('event-modal')">✕</button>
+    <div class="modal-img" id="modal-img-wrap"></div>
+    <div class="modal-body">
+      <h2 class="modal-title" id="modal-title"></h2>
+      <p style="color:var(--text-muted);font-size:0.95rem;line-height:1.7;" id="modal-desc"></p>
+      <div class="modal-meta-grid">
+        <div class="modal-meta-card"><div class="label">Team Size</div><div class="value" id="modal-team"></div></div>
+        <div class="modal-meta-card"><div class="label">Entry Fee</div><div class="value" id="modal-fee"></div></div>
+        <div class="modal-meta-card"><div class="label">1st Prize</div><div class="value" style="color:#fbbf24;" id="modal-prize"></div></div>
+      </div>
+      <div style="background:var(--cyan-dim);border:1px solid var(--border-glow);border-radius:8px;padding:0.75rem 1rem;margin-bottom:1rem;">
+        <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted);">RUNNER-UP PRIZE:</span>
+        <span style="font-family:var(--font-title);color:var(--cyan);margin-left:0.5rem;" id="modal-runner"></span>
+      </div>
+      <div class="modal-section-title">Rules &amp; Guidelines</div>
+      <ul class="modal-rules" id="modal-rules"></ul>
+      <div style="margin-top:2rem;">
+        <a href="register.html" class="btn btn-primary" id="modal-register-btn" style="width:100%;justify-content:center;">Register for this Event ⚡</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container"></div>
+
+<script src="js/data.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/app.js"></script>
+<script>
+  // Override DOMContentLoaded to skip intro on subpages
+  document.addEventListener("DOMContentLoaded", () => {
+    const overlay = document.getElementById("intro-overlay");
+    if (overlay) overlay.style.display = "none";
+    document.body.style.overflow = "";
+    renderEventCards(TECH_EVENTS, "tech-events-grid");
+    renderEventCards(NON_TECH_EVENTS, "nontech-events-grid");
+    // Auto-scroll to anchor
+    const hash = window.location.hash;
+    if (hash) {
+      setTimeout(() => {
+        const target = document.querySelector(hash);
+        if (target) target.scrollIntoView({ behavior: "smooth" });
+        const evId = hash.replace("#", "");
+        const ev = ALL_EVENTS.find(e => e.id === evId);
+        if (ev) setTimeout(() => openEventModal(evId), 600);
+      }, 500);
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register – ELECTROZ 2026 | GCE Sengipatti</title>
+  <meta name="description" content="Register for ELECTROZ 2026 events. Fill the form, pay via UPI and upload your payment screenshot."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<canvas id="circuit-canvas"></canvas>
+
+<!-- NAV -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">⚡ ELECTROZ</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="register.html" class="active">Register</a></li>
+    <li><a href="index.html#venue">Venue</a></li>
+    <li><a href="index.html#about">About</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button id="sound-toggle" title="Toggle Sound" aria-label="Toggle Sound">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+    </button>
+    <div class="hamburger" id="hamburger" aria-label="Menu" role="button" tabindex="0"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="page-content" style="padding-top:80px;">
+
+<!-- Page Hero -->
+<div style="background:linear-gradient(180deg,rgba(59,130,246,0.08) 0%,transparent 100%);padding:3rem 0 2rem;border-bottom:1px solid var(--border-glow);">
+  <div class="container" style="text-align:center;">
+    <span class="section-tag">// Registration Portal</span>
+    <h1 class="section-title" style="font-size:clamp(2rem,5vw,3.5rem);">Register for ELECTROZ 2026</h1>
+    <div class="section-divider"></div>
+    <p style="color:var(--text-muted);max-width:560px;margin:0 auto;font-size:0.95rem;line-height:1.7;">
+      Fill in the form below, complete UPI payment, and upload your payment screenshot to confirm your spot.
+    </p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="registration-wrapper">
+
+      <!-- ══ REGISTRATION FORM ══ -->
+      <div class="form-card animate-fadeup">
+        <h2 style="font-family:var(--font-title);font-size:1.3rem;color:var(--cyan);margin-bottom:0.25rem;">Participant Details</h2>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:2rem;font-family:var(--font-mono);">All fields marked * are required</p>
+
+        <form id="registration-form" novalidate autocomplete="off">
+
+          <div class="form-group">
+            <label class="form-label" for="name">* Full Name</label>
+            <input class="form-input" type="text" id="name" name="name" placeholder="Enter your full name" data-validate autocomplete="name" required/>
+            <div class="form-error" id="err-name"></div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="college">* College Name</label>
+              <input class="form-input" type="text" id="college" name="college" placeholder="Your college name" data-validate required/>
+              <div class="form-error" id="err-college"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="department">* Department</label>
+              <input class="form-input" type="text" id="department" name="department" placeholder="e.g. ECE, CSE" data-validate required/>
+              <div class="form-error" id="err-department"></div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="year">* Year of Study</label>
+              <select class="form-select" id="year" name="year" data-validate required>
+                <option value="">Select Year</option>
+                <option value="1">1st Year</option>
+                <option value="2">2nd Year</option>
+                <option value="3">3rd Year</option>
+                <option value="4">4th Year</option>
+              </select>
+              <div class="form-error" id="err-year"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="phone">* Phone Number</label>
+              <input class="form-input" type="tel" id="phone" name="phone" placeholder="10-digit mobile number" data-validate maxlength="10" required/>
+              <div class="form-error" id="err-phone"></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="email">* Email Address</label>
+            <input class="form-input" type="email" id="email" name="email" placeholder="your@email.com" data-validate autocomplete="email" required/>
+            <div class="form-error" id="err-email"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="event">* Select Event</label>
+            <select class="form-select" id="event" name="event" data-validate required>
+              <option value="">-- Choose an Event --</option>
+              <optgroup label="⚡ Technical Events">
+                <option value="project-war">Project War</option>
+                <option value="paper-presentation">Paper Presentation</option>
+                <option value="quiz">Electronics Quiz</option>
+                <option value="circuit-debugging">Circuit Debugging</option>
+                <option value="find-and-fix">Find and Fix</option>
+                <option value="line-follower">Line Follower Robot</option>
+              </optgroup>
+              <optgroup label="🎭 Non-Technical Events">
+                <option value="photography">Photography</option>
+                <option value="ipl-action">IPL Action</option>
+                <option value="poster-design">Poster Design</option>
+              </optgroup>
+            </select>
+            <div class="form-error" id="err-event"></div>
+          </div>
+
+          <!-- Team section (always shown for optional use) -->
+          <div id="team-section">
+            <div class="form-group">
+              <label class="form-label" for="teamName">Team Name <span style="color:var(--text-muted);font-size:0.7rem;">(Optional for solo events)</span></label>
+              <input class="form-input" type="text" id="teamName" name="teamName" placeholder="e.g. Circuit Breakers"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="teamMembers">Team Members' Names <span style="color:var(--text-muted);font-size:0.7rem;">(Comma separated, if team event)</span></label>
+              <textarea class="form-textarea" id="teamMembers" name="teamMembers" placeholder="e.g. Arun Kumar, Priya S, Karthik R" rows="2"></textarea>
+            </div>
+          </div>
+
+          <!-- Divider -->
+          <div style="border-top:1px solid var(--border-glow);margin:2rem 0;"></div>
+          <h3 style="font-family:var(--font-title);font-size:1rem;color:var(--cyan);margin-bottom:1.5rem;">Payment Confirmation</h3>
+          <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1rem;line-height:1.6;">
+            After scanning the QR code and completing payment, enter your transaction ID and upload your payment screenshot below.
+          </p>
+
+          <div class="form-group">
+            <label class="form-label" for="txnId">* UPI Transaction ID</label>
+            <input class="form-input" type="text" id="txnId" name="txnId" placeholder="Enter UPI transaction / UTR ID" data-validate required/>
+            <div class="form-error" id="err-txnId"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">* Payment Screenshot</label>
+            <div class="file-upload-area" id="file-upload-area">
+              <input type="file" id="payment-screenshot" name="paymentScreenshot" accept="image/jpeg,image/png,image/webp"/>
+              <div class="file-upload-icon">📷</div>
+              <div class="file-upload-text">Drag &amp; drop or <strong style="color:var(--cyan);">click to upload</strong> payment screenshot<br/><span style="font-size:0.75rem;color:var(--text-muted);">JPG, PNG or WEBP (max 5MB)</span></div>
+              <div class="file-upload-name" id="file-name"></div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="submit-btn" style="width:100%;justify-content:center;margin-top:1rem;padding:1rem;">
+            <span class="btn-text">⚡ Submit Registration</span>
+            <div class="spinner"></div>
+          </button>
+
+          <p style="font-size:0.75rem;color:var(--text-muted);text-align:center;margin-top:1rem;line-height:1.5;">
+            By registering, you agree to abide by all event rules and the decision of the judges.
+          </p>
+        </form>
+      </div>
+
+      <!-- ══ PAYMENT CARD ══ -->
+      <div style="position:sticky;top:100px;">
+        <div class="payment-card animate-fadeup animate-delay-2">
+          <h3>💳 Payment Instructions</h3>
+
+          <div class="qr-container">
+            <div class="qr-box" id="qr-code-container">
+              <div style="width:180px;height:180px;display:flex;align-items:center;justify-content:center;color:#888;font-size:0.8rem;">Loading QR...</div>
+            </div>
+            <div class="qr-label">Scan QR Code to Complete Payment</div>
+            <div class="upi-id">UPI: 9159927609@ybl</div>
+          </div>
+
+          <div class="payment-methods">
+            <div class="payment-method">
+              <span style="font-size:1.2rem;">📱</span> Google Pay
+            </div>
+            <div class="payment-method">
+              <span style="font-size:1.2rem;">📲</span> PhonePe
+            </div>
+            <div class="payment-method">
+              <span style="font-size:1.2rem;">💳</span> Any UPI
+            </div>
+          </div>
+
+          <div style="background:var(--cyan-dim);border:1px solid var(--border-glow);border-radius:8px;padding:1rem;margin-bottom:1.5rem;font-size:0.85rem;color:var(--text-muted);line-height:1.7;">
+            <strong style="color:var(--cyan);display:block;margin-bottom:0.5rem;">📋 How to Register:</strong>
+            1️⃣ Fill in all participant details<br/>
+            2️⃣ Select your event<br/>
+            3️⃣ Scan the QR code or pay to UPI ID<br/>
+            4️⃣ Note your transaction ID<br/>
+            5️⃣ Upload payment screenshot<br/>
+            6️⃣ Submit the form
+          </div>
+
+          <h4 style="font-family:var(--font-title);font-size:0.85rem;letter-spacing:0.1em;color:var(--blue);margin-bottom:0.75rem;text-transform:uppercase;">Registration Fees</h4>
+          <table class="reg-fee-table">
+            <tbody id="fee-info">
+              <tr><td>Project War</td><td>₹200/team</td></tr>
+              <tr><td>Paper Presentation</td><td>₹150/team</td></tr>
+              <tr><td>Electronics Quiz</td><td>₹100/team</td></tr>
+              <tr><td>Circuit Debugging</td><td>₹150/team</td></tr>
+              <tr><td>Find and Fix</td><td>₹100/team</td></tr>
+              <tr><td>Line Follower Robot</td><td>₹200/team</td></tr>
+              <tr><td>Photography</td><td>₹100</td></tr>
+              <tr><td>IPL Action</td><td>₹100/team</td></tr>
+              <tr><td>Poster Design</td><td>₹100</td></tr>
+            </tbody>
+          </table>
+
+          <div style="background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.25);border-radius:8px;padding:1rem;margin-top:1rem;font-size:0.82rem;color:#fbbf24;">
+            ⚠️ <strong>Important:</strong> Registration is only confirmed after payment verification by the organizing committee. You will receive confirmation on your registered phone number.
+          </div>
+        </div>
+
+        <!-- Contact Card -->
+        <div class="payment-card animate-fadeup animate-delay-3" style="margin-top:1.5rem;">
+          <h3>📞 Contact &amp; Support</h3>
+          <div style="display:flex;flex-direction:column;gap:0.75rem;font-size:0.9rem;color:var(--text-muted);">
+            <div>👤 <strong style="color:var(--text-primary);">Nishanth M</strong> – Coordinator<br/><span style="font-family:var(--font-mono);color:var(--cyan);">📱 Contact at venue</span></div>
+            <div>👤 <strong style="color:var(--text-primary);">Praveen Rajiv</strong> – Coordinator<br/><span style="font-family:var(--font-mono);color:var(--cyan);">📱 Contact at venue</span></div>
+            <div style="margin-top:0.5rem;padding-top:0.75rem;border-top:1px solid var(--border-glow);">
+              🏛️ <strong style="color:var(--text-primary);">Dept. of ECE</strong><br/>
+              Government College of Engineering<br/>
+              Sengipatti, Thanjavur – 613402
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">⚡ ELECTROZ</div>
+        <p class="footer-desc">Annual Technical Symposium of the ECE dept, Government College of Engineering, Sengipatti, Thanjavur.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="register.html">Register</a></li>
+          <li><a href="index.html#venue">Venue</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Contact</div>
+        <ul class="footer-links">
+          <li><a href="#">Nishanth M – Coordinator</a></li>
+          <li><a href="#">Praveen Rajiv – Coordinator</a></li>
+          <li><a href="#">Dept. of ECE, GCE Sengipatti</a></li>
+          <li><a href="#">15 March 2026</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ELECTROZ – GCE Sengipatti ECE Department.</span>
+      <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--cyan);">15 MARCH 2026</span>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="success-modal">
+  <div class="modal" style="max-width:480px;">
+    <div class="success-content">
+      <div class="success-icon">✅</div>
+      <h2 class="success-title">Registration Submitted!</h2>
+      <p class="success-sub">
+        Your registration for <strong>ELECTROZ 2026</strong> has been successfully submitted.<br/><br/>
+        Our team will verify your payment and confirm your registration via phone/email within 24 hours.<br/><br/>
+        <span style="color:var(--cyan);">See you on 15 March 2026!</span>
+      </p>
+      <div style="margin-top:2rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <button onclick="closeModal('success-modal')" class="btn btn-primary">Register Another Event</button>
+        <a href="index.html" class="btn btn-outline">Back to Home</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container"></div>
+
+<!-- Firebase (even if not configured, won't crash with error handling) -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<!-- QR Code library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script src="js/data.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/register.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const overlay = document.getElementById("intro-overlay");
+    if (overlay) overlay.style.display = "none";
+    document.body.style.overflow = "";
+  });
+</script>
+</body>
+</html>

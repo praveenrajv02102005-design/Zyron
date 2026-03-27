@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Panel – ELECTROZ 2026</title>
+  <meta name="robots" content="noindex,nofollow"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .admin-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .admin-header h1 {
+      font-family: var(--font-title);
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, #fff, var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .admin-search-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border-glow);
+      border-radius: 8px;
+      padding: 0.5rem 1rem;
+      flex: 1;
+      max-width: 320px;
+    }
+    .admin-search-bar input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-family: var(--font-main);
+      font-size: 0.9rem;
+      width: 100%;
+    }
+    .admin-search-bar input::placeholder { color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+<canvas id="circuit-canvas"></canvas>
+
+<!-- NAV -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">⚡ ELECTROZ</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="register.html">Register</a></li>
+    <li><a href="admin.html" class="active">Admin</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button id="sound-toggle" title="Toggle Sound" aria-label="Toggle Sound">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+    </button>
+    <div class="hamburger" id="hamburger" aria-label="Menu" role="button" tabindex="0"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="page-content" style="padding-top:80px;min-height:100vh;">
+
+<!-- ══ LOGIN SECTION ══ -->
+<div id="admin-login-section">
+  <div class="container">
+    <div class="admin-login-card">
+      <div class="form-card animate-fadeup">
+        <div style="text-align:center;margin-bottom:2rem;">
+          <div style="font-size:3rem;margin-bottom:0.5rem;">🔐</div>
+          <h2 style="font-family:var(--font-title);color:var(--cyan);font-size:1.4rem;">Admin Portal</h2>
+          <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.4rem;font-family:var(--font-mono);">ELECTROZ 2026 · GCE Sengipatti</p>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="admin-email">Admin Email</label>
+          <input class="form-input" type="email" id="admin-email" placeholder="admin@gcesengipatti.ac.in" autocomplete="email"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="admin-password">Password</label>
+          <input class="form-input" type="password" id="admin-password" placeholder="Enter password" autocomplete="current-password"/>
+        </div>
+        <div id="login-error" style="display:none;color:#ef4444;font-size:0.82rem;margin-bottom:1rem;padding:0.5rem;background:rgba(239,68,68,0.08);border-radius:4px;border:1px solid rgba(239,68,68,0.2);"></div>
+        <button class="btn btn-primary" id="admin-login-btn" style="width:100%;justify-content:center;padding:1rem;">
+          🔓 Login to Admin Panel
+        </button>
+        <p style="font-size:0.75rem;color:var(--text-muted);text-align:center;margin-top:1rem;">
+          Restricted access. Authorised personnel only.<br/>
+          <strong style="color:var(--cyan);">Note:</strong> If Firebase is not configured, the dashboard auto-opens in demo mode.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ DASHBOARD SECTION ══ -->
+<div id="admin-dashboard-section" style="display:none;">
+  <div class="container" style="padding:2rem 1.5rem;">
+
+    <!-- Dashboard Header -->
+    <div class="admin-header">
+      <div>
+        <h1>⚡ Admin Dashboard</h1>
+        <p style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted);" id="admin-user-label">ELECTROZ 2026 · Registrations</p>
+      </div>
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
+        <button id="refresh-btn" class="btn btn-outline btn-sm">🔄 Refresh</button>
+        <button id="export-btn" class="btn btn-primary btn-sm">📥 Export CSV</button>
+        <button id="admin-logout-btn" class="btn btn-sm" style="background:rgba(239,68,68,0.12);color:#ef4444;border:1px solid rgba(239,68,68,0.3);">🚪 Logout</button>
+      </div>
+    </div>
+
+    <!-- Stat Cards -->
+    <div class="admin-stat-cards">
+      <div class="admin-stat">
+        <div class="label">Total Registrations</div>
+        <div class="value" id="stat-total">0</div>
+      </div>
+      <div class="admin-stat">
+        <div class="label">Technical Events</div>
+        <div class="value" id="stat-tech" style="color:var(--cyan);">0</div>
+      </div>
+      <div class="admin-stat">
+        <div class="label">Non-Technical</div>
+        <div class="value" id="stat-nontech" style="color:#a78bfa;">0</div>
+      </div>
+      <div class="admin-stat" style="grid-column:span 1;">
+        <div class="label">Most Popular Event</div>
+        <div class="value" id="stat-top" style="font-size:1rem;">—</div>
+      </div>
+    </div>
+
+    <!-- Filters Bar -->
+    <div class="admin-filters">
+      <div class="admin-search-bar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="search-input" placeholder="Search by name, college, event, TXN ID..."/>
+      </div>
+
+      <select id="filter-event" class="form-select" style="max-width:240px;padding:0.5rem 1rem;font-size:0.85rem;">
+        <option value="">All Events</option>
+        <optgroup label="⚡ Technical Events">
+          <option value="project-war">Project War</option>
+          <option value="paper-presentation">Paper Presentation</option>
+          <option value="quiz">Electronics Quiz</option>
+          <option value="circuit-debugging">Circuit Debugging</option>
+          <option value="find-and-fix">Find and Fix</option>
+          <option value="line-follower">Line Follower Robot</option>
+        </optgroup>
+        <optgroup label="🎭 Non-Technical Events">
+          <option value="photography">Photography</option>
+          <option value="ipl-action">IPL Action</option>
+          <option value="poster-design">Poster Design</option>
+        </optgroup>
+      </select>
+    </div>
+
+    <!-- Registrations Table -->
+    <div class="admin-table-wrapper">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>College</th>
+            <th>Event</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Transaction ID</th>
+            <th>Screenshot</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="reg-tbody">
+          <tr>
+            <td colspan="9" style="text-align:center;padding:3rem;color:var(--text-muted);">
+              <div style="font-size:2rem;margin-bottom:0.5rem;">🔄</div>
+              Loading registrations...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="margin-top:1rem;font-size:0.75rem;color:var(--text-muted);font-family:var(--font-mono);">
+      * Demo mode shows sample data when Firebase is not yet configured. Connect Firebase to see live registrations.
+    </p>
+  </div>
+</div>
+
+</div><!-- /.page-content -->
+
+<div class="toast-container"></div>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+
+<script src="js/data.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/admin.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const overlay = document.getElementById("intro-overlay");
+    if (overlay) overlay.style.display = "none";
+    document.body.style.overflow = "";
+  });
+</script>
+</body>
+</html>
